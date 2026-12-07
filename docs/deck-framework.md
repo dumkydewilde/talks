@@ -166,6 +166,16 @@ Templates are registered in `src/deck/templates/index.ts`.
 - `three-block`: three card blocks.
 - `four-block`: four card blocks.
 - `five-block`: five card blocks.
+- `desktop`: retro desktop with sky, hills and a taskbar. The body is a list of
+  `<DesktopIcon>` shortcuts. Use `src/talks/xebia-motherduck/` as the example.
+- `window`: the slide body inside a window frame on the desktop. `title` names the
+  window and taskbar button; `align: center` centres the content.
+- `shutdown`: greyed-out desktop with a "turn off" dialog. The body is the message.
+
+The start button, the window close and minimise buttons, and the shutdown dialog's
+Quack button link to the slide named by `home` (default `desktop`). On these three
+templates the click-to-advance edge zones are switched off, so they do not cover
+the icons; arrow keys still step through the deck.
 
 ## Slots
 
@@ -218,6 +228,9 @@ not import them.
 - `<DumbbellChart rows min max unit deltaUnit startLabel endLabel accent ticks>`:
   before/after dumbbell chart with sensible defaults.
 - `<OptimizationTriangle vertices center>`: three-way trade-off diagram.
+- `<DesktopIcon to label icon image color>`: desktop shortcut for the `desktop`
+  template. `to` is a slide id; `icon` is a duck icon name or `fa:<name>`; `image` is a
+  file in `public/`; `color` is a palette name for the tile.
 
 Duck icon names are defined in `src/deck/components/Icon.tsx`. Font Awesome icon names
 are the curated keys in `src/deck/components/fa-icons.tsx`, used as `fa:github`,
