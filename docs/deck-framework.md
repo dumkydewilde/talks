@@ -241,6 +241,13 @@ not import them.
 - `<DumbbellChart rows min max unit deltaUnit startLabel endLabel accent ticks>`:
   before/after dumbbell chart with sensible defaults.
 - `<OptimizationTriangle vertices center>`: three-way trade-off diagram.
+- `<Flow loopFrom loopTo loopLabel>` with `<Step title tag color>` children: numbered
+  workflow diagram. Steps sit in a row joined by arrows; `loopFrom` and `loopTo` (1-based)
+  draw a dashed arrow back from one step to an earlier one. The step body is its
+  description. Example: `src/talks/xebia-motherduck/slides/demo-insights.mdx`.
+- `<Video src poster maxWidth label>`: muted, looping video from `public/` that plays only
+  while its slide is active. Wrap it in `<Chrome title>` for a window frame. Shows a
+  "not found" note instead of a blank box when the file is missing.
 - `<DesktopIcon to label icon image color>`: desktop shortcut for the `desktop`
   template. `to` is a slide id; `icon` is a duck icon name or `fa:<name>`; `image` is a
   file in `public/`; `color` is a palette name for the tile.

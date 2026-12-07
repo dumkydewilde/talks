@@ -1,0 +1,16 @@
+---
+template: window
+title: Demos · Docs feedback insights
+---
+
+### Example 1 · Thousands of conversations
+# Where do our docs fail users?
+6,678 conversations from the docs assistant and customer calls. A codebook of 24 themes, and 9,684 answers classified against it.
+
+<Flow loopFrom={5} loopTo={3} loopLabel="Change a theme, classify again">
+<Step title="Load" tag="Flight · Python" color="sky">Load conversations and split them into turns.</Step>
+<Step title="Discover" tag="prompt()" color="sun">A large model reads a sample and writes the codebook: groups, themes, insights.</Step>
+<Step title="Review" tag="You, in the Dive" color="white">Rename, merge or delete themes. Test on 500 answers, then approve.</Step>
+<Step title="Classify" tag="prompt_jev()" color="sun">Every answer gets a theme and insight, a sentiment and a quotability score.</Step>
+<Step title="Explore" tag="Dive" color="garden">Themes with their evidence and quotes, ready to act on.</Step>
+</Flow>

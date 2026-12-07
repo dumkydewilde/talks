@@ -1,12 +1,15 @@
 ---
 template: window
-title: Demo
+title: Demos
 ---
 
-### Live
-# From question to live app.
-1. Ask a question in Claude, connected to the MotherDuck MCP server.
-2. The agent finds the tables, reads the comments and runs SQL on MotherDuck.
-3. It turns the answer into a Dive you can share with the room.
+### What's now possible
+# DuckDB + Python + Dives + AI.
+One loop on MotherDuck: ingest data, process it, see it, work with it, and feed what you learn into the next run.
 
-<Callout box accent="sun" title="Follow along">Sign up at motherduck.com and connect the MCP server to Claude or ChatGPT.</Callout>
+<Flow loopFrom={4} loopTo={1} loopLabel="and around again">
+<Step title="Ingest" tag="Python · Flights" color="sky">Load files, APIs and databases, on a schedule or on demand.</Step>
+<Step title="Process" tag="DuckDB SQL + AI" color="sun">Join and aggregate in SQL. Classify and summarize text with prompt().</Step>
+<Step title="Visualize" tag="Dives" color="garden">A live React app on the results, shared like a URL.</Step>
+<Step title="Interact" tag="People + agents" color="watermelon">Ask, correct and annotate. The next run reads it back.</Step>
+</Flow>

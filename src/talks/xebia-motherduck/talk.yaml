@@ -18,7 +18,7 @@ startMenu:
     - { label: MotherDuck, detail: The platform, icon: hybrid, to: motherduck }
     - { label: Dives, detail: Data apps, icon: dives, to: dives }
     - { label: Agents & MCP, detail: AI on your data, icon: mcp, to: agents }
-    - { label: Demo, detail: Live, icon: "fa:terminal", to: demo }
+    - { label: Demos, detail: Insights and malleable Dives, icon: "fa:terminal", to: demo }
   links:
     - { label: motherduck.com, icon: "fa:globe", url: "https://motherduck.com" }
     - { label: MotherDuck docs, icon: "fa:book", url: "https://motherduck.com/docs/" }
