@@ -23,7 +23,44 @@ function Cloud({ x, y, s }: { x: number; y: number; s: number }) {
   );
 }
 
-/** Sky, clouds and two rolling hills. Scales to cover any aspect ratio. */
+/** A yellow duck facing left, waterline at local y=0. `delay` offsets its bobbing. */
+function Duck({ x, y, s, delay = 0 }: { x: number; y: number; s: number; delay?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path d="M-34 6 Q-20 2 -6 6 Q8 10 22 6" fill="none" stroke="#E8F4FF" strokeWidth="2" strokeLinecap="round" opacity="0.8" />
+      <g className="xp-duck" style={{ animationDelay: `${delay}s` }} stroke="#383838" strokeWidth="2" strokeLinejoin="round">
+        <path d="M-26 2 C-30 -10 -22 -20 -6 -19 C8 -18 18 -14 26 -24 C30 -14 30 -4 24 2 Z" fill="#FFDE00" />
+        <path d="M-4 -12 C6 -15 14 -11 16 -5 C8 -3 0 -5 -4 -12 Z" fill="#F2C200" strokeWidth="1.5" />
+        <circle cx="-20" cy="-27" r="11" fill="#FFDE00" />
+        <path d="M-30 -29 C-38 -30 -42 -26 -40 -23 C-36 -22 -32 -23 -29 -24 Z" fill="#FF9538" />
+        <circle cx="-23" cy="-30" r="1.8" fill="#383838" stroke="none" />
+      </g>
+    </g>
+  );
+}
+
+/** Pond in the bottom-right corner: reeds, a lily pad, two ducks and a duckling. */
+function Pond() {
+  return (
+    <g>
+      <ellipse cx="1280" cy="804" rx="178" ry="40" fill="#CDBB8E" />
+      <ellipse cx="1280" cy="806" rx="168" ry="33" fill="url(#xp-water)" />
+      <path d="M1170 812 Q1200 808 1230 812 M1330 820 Q1360 816 1390 820" stroke="#E8F4FF" strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.6" />
+      <path d="M1404 814 a16 6 0 1 0 6 -5 l-8 4 z" fill="#6DB04A" />
+      {[[1112, 802, 1106, 742], [1124, 806, 1126, 754], [1100, 806, 1090, 760]].map(([x1, y1, x2, y2]) => (
+        <g key={x1}>
+          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#2F6B22" strokeWidth="4" strokeLinecap="round" />
+          <ellipse cx={x2} cy={y2 + 8} rx="4.5" ry="11" fill="#7A4E2A" />
+        </g>
+      ))}
+      <Duck x={1200} y={802} s={1.15} />
+      <Duck x={1296} y={796} s={1.05} delay={-1.1} />
+      <Duck x={1362} y={806} s={0.62} delay={-2.2} />
+    </g>
+  );
+}
+
+/** Sky, clouds, two rolling hills and a duck pond. Scales to cover any aspect ratio. */
 export function Wallpaper({ gray = false }: { gray?: boolean }) {
   return (
     <svg className={`xp-wallpaper ${gray ? "xp-wallpaper--gray" : ""}`} viewBox="0 0 1600 900"
@@ -41,6 +78,10 @@ export function Wallpaper({ gray = false }: { gray?: boolean }) {
           <stop offset="0" stopColor="#4F8C36" />
           <stop offset="1" stopColor="#3F7A2C" />
         </linearGradient>
+        <linearGradient id="xp-water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#3B8FD9" />
+          <stop offset="1" stopColor="#6FC2FF" />
+        </linearGradient>
       </defs>
       <rect width="1600" height="900" fill="url(#xp-sky)" />
       <Cloud x={520} y={120} s={1.05} />
@@ -51,6 +92,7 @@ export function Wallpaper({ gray = false }: { gray?: boolean }) {
         fill="url(#xp-hill-back)" />
       <path d="M0 740 C250 690 450 675 600 676 C900 680 1300 720 1600 752 L1600 900 L0 900 Z"
         fill="url(#xp-hill-front)" />
+      <Pond />
     </svg>
   );
 }
@@ -140,6 +182,9 @@ export const DESKTOP_CSS = `
   position: absolute; inset: 0; overflow: hidden; }
 .xp-wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .xp-wallpaper--gray { filter: grayscale(1) brightness(0.62); }
+.xp-duck { transform-box: fill-box; transform-origin: 50% 100%; animation: xp-bob 3.3s ease-in-out infinite; }
+@keyframes xp-bob { 50% { transform: translateY(-2.5px) rotate(-3deg); } }
+@media (prefers-reduced-motion: reduce) { .xp-duck { animation: none; } }
 
 /* Deck chrome: the click-to-advance zones would cover icons, the start button and
    window controls, so they stand down here. Arrow keys and clickers still work. */
