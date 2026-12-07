@@ -352,6 +352,8 @@ export const DESKTOP_CSS = `
 .xp { --xp-bar: clamp(34px, 4.6vh, 52px); --xp-chrome: 'Trebuchet MS', Tahoma, var(--inter);
   position: absolute; inset: 0; overflow: hidden; }
 .xp-wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.xp-window__body .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4vw; text-align: left; }
+.xp-window__body .faq-grid h4 { margin-top: 1.4em; }
 .xp-qr-label { font: 700 22px var(--mono); fill: #383838; letter-spacing: 0.04em; text-transform: uppercase; }
 .xp-wallpaper--gray { filter: grayscale(1) brightness(0.62); }
 .xp-duck { transform-box: fill-box; transform-origin: 50% 100%; animation: xp-bob 3.3s ease-in-out infinite; }

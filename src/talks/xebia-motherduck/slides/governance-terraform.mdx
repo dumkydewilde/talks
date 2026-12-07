@@ -1,0 +1,43 @@
+---
+label: "The org in Terraform"
+template: window
+title: Governance · main.tf
+layout: golden-split
+ratio: 1/3-2/3
+---
+
+<Left>
+### Terraformed deployments
+# The org in a pull request.
+A service account, its role and its access to a share, planned and applied like any other infrastructure. Tokens, Ducklings, Dives and Flights work the same way.
+
+Users and their identity provider stay with SSO and SCIM.
+</Left>
+
+<Right>
+<Terminal title="main.tf (excerpt)">
+
+```hcl
+resource "motherduck_service_account" "bi" {
+  username = "svc_bi_reader"
+}
+
+resource "motherduck_role" "analytics_readers" {
+  name = "analytics_readers"
+}
+
+resource "motherduck_role_grant" "bi" {
+  role_name    = motherduck_role.analytics_readers.name
+  grantee_name = motherduck_service_account.bi.username
+  grantee_type = "user"
+}
+
+resource "motherduck_share_grant" "bi" {
+  share        = motherduck_share.analytics.name
+  username     = motherduck_role.analytics_readers.name
+  grantee_type = "role"
+}
+```
+
+</Terminal>
+</Right>

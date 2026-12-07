@@ -4,11 +4,15 @@
 # Sections, in arrow-key order
 - about
 - duckdb
+- duckdb-2
+- duckdb-2-faq
 - motherduck
 - motherduck-engineers
 - dives
 - agents
 - agents-context
+- governance
+- governance-terraform
 - demo
 - demo-insights
 - demo-insights-recording
