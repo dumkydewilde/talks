@@ -4,9 +4,10 @@
 
 import * as React from "react";
 import { DuckfeetLogo } from "../engine/Slide";
+import { QRCodeSVG } from "qrcode.react";
 import { Icon } from "./Icon";
 import { paletteVar } from "../engine/tokens";
-import { TalkConfigContext } from "../engine/talk-config";
+import { TalkConfigContext, DeckNavContext, type DeckNav } from "../engine/talk-config";
 
 /** Slide id the start button and window close buttons return to. */
 export const DEFAULT_HOME = "desktop";
@@ -20,6 +21,24 @@ function Cloud({ x, y, s }: { x: number; y: number; s: number }) {
       <ellipse cx="-38" cy="8" rx="52" ry="40" fill="#F3F6FB" />
       <ellipse cx="30" cy="-4" rx="62" ry="52" fill="#F3F6FB" />
       <ellipse cx="0" cy="22" rx="98" ry="30" fill="#F3F6FB" />
+    </g>
+  );
+}
+
+/** A large cloud holding a "follow along" QR code for the talk's `slideUrl`. */
+function QrCloud({ url, x, y }: { url: string; x: number; y: number }) {
+  const href = url.startsWith("http") ? url : `https://${url}`;
+  const q = 150;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <ellipse cx="0" cy="80" rx="190" ry="58" fill="#DDE6F4" />
+      <ellipse cx="-100" cy="25" rx="95" ry="75" fill="#F3F6FB" />
+      <ellipse cx="95" cy="15" rx="100" ry="85" fill="#F3F6FB" />
+      <ellipse cx="0" cy="-20" rx="115" ry="112" fill="#F3F6FB" />
+      <ellipse cx="0" cy="72" rx="185" ry="50" fill="#F3F6FB" />
+      <rect x={-q / 2 - 8} y={-q / 2 - 28} width={q + 16} height={q + 16} rx="6" fill="#FFFFFF" />
+      <QRCodeSVG value={href} size={q} x={-q / 2} y={-q / 2 - 20} bgColor="#FFFFFF" fgColor="#383838" level="M" />
+      <text x="0" y={q / 2 + 14} textAnchor="middle" className="xp-qr-label">Follow along</text>
     </g>
   );
 }
@@ -66,6 +85,7 @@ function Pond() {
 
 /** Sky, clouds, two rolling hills and a duck pond. Scales to cover any aspect ratio. */
 export function Wallpaper({ gray = false }: { gray?: boolean }) {
+  const followUrl = React.useContext(TalkConfigContext).slideUrl as string | undefined;
   return (
     <svg className={`xp-wallpaper ${gray ? "xp-wallpaper--gray" : ""}`} viewBox="0 0 1600 900"
       preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -89,9 +109,9 @@ export function Wallpaper({ gray = false }: { gray?: boolean }) {
       </defs>
       <rect width="1600" height="900" fill="url(#xp-sky)" />
       <Cloud x={520} y={120} s={1.05} />
-      <Cloud x={1050} y={55} s={1.35} />
       <Cloud x={820} y={265} s={0.72} />
-      <Cloud x={1380} y={245} s={0.82} />
+      {followUrl && !gray ? <QrCloud url={followUrl} x={1260} y={190} /> : <Cloud x={1050} y={55} s={1.35} />}
+      <Cloud x={1500} y={385} s={0.6} />
       <path d="M0 640 C200 540 400 490 560 495 C760 500 950 600 1180 615 C1350 625 1480 570 1600 520 L1600 900 L0 900 Z"
         fill="url(#xp-hill-back)" />
       <path d="M0 740 C250 690 450 675 600 676 C900 680 1300 720 1600 752 L1600 900 L0 900 Z"
@@ -178,7 +198,54 @@ function MenuLink({ item, big, onPick }: { item: MenuItem; big?: boolean; onPick
   );
 }
 
+/**
+ * The slides behind each section item: from its `to` slide up to the next section's,
+ * leaving out the desktop and the turn-off slide.
+ */
+function sectionSlides(items: MenuItem[], slides: DeckNav["slides"], skip: Set<string>) {
+  const starts = items.map((it) => (it.to ? slides.findIndex((s) => s.id === it.to) : -1));
+  return items.map((_, i) => {
+    if (starts[i] < 0) return [];
+    const next = starts.slice(i + 1).find((s) => s > starts[i]) ?? slides.length;
+    return slides.slice(starts[i], next).filter((s) => !skip.has(s.id));
+  });
+}
+
+/** A section as a folder; hovering or clicking it opens its slides beside the menu. */
+function Folder({ item, slides, currentId, open, onOpen, onPick }: {
+  item: MenuItem; slides: DeckNav["slides"]; currentId?: string; open: boolean; onOpen: () => void; onPick: () => void;
+}) {
+  const here = slides.some((s) => s.id === currentId);
+  return (
+    <div className={`xp-folder ${open ? "xp-folder--open" : ""}`} onMouseEnter={onOpen}>
+      <button type="button" className="xp-menu__item xp-menu__item--big" aria-haspopup="menu" aria-expanded={open} onClick={onOpen}>
+        <span className="xp-folder__icon"><Icon name={open ? "fa:folder-open" : "fa:folder"} size={26} color="#E8B21D" /></span>
+        <span>
+          <span className="xp-menu__label">{item.label}</span>
+          {item.detail && <span className="xp-menu__detail">{item.detail}</span>}
+        </span>
+        <span className={`xp-folder__arrow ${here ? "xp-folder__arrow--here" : ""}`} aria-hidden="true">▶</span>
+      </button>
+      {open && (
+        <div className="xp-flyout" role="menu" aria-label={item.label}>
+          {slides.map((s) => (
+            <a key={s.id} role="menuitem" href={href(s.id)} onClick={onPick}
+              className={`xp-flyout__link ${s.id === currentId ? "xp-flyout__link--here" : ""}`}>
+              <span className="xp-flyout__doc" aria-hidden="true" />{s.label}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function StartMenu({ menu, home, onPick }: { menu: StartMenuConfig; home: string; onPick: () => void }) {
+  const nav = React.useContext(DeckNavContext);
+  const [folder, setFolder] = React.useState<number | null>(null);
+  const items = menu.items ?? [];
+  const groups = sectionSlides(items, nav.slides, new Set([home, menu.turnOff ?? ""]));
+  const currentId = nav.slides[nav.current]?.id;
   return (
     <div className="xp-menu" role="menu">
       <div className="xp-menu__head">
@@ -186,7 +253,12 @@ function StartMenu({ menu, home, onPick }: { menu: StartMenuConfig; home: string
         <span>{menu.user}</span>
       </div>
       <div className="xp-menu__cols">
-        <div className="xp-menu__left">{menu.items?.map((it) => <MenuLink key={it.label} item={it} big onPick={onPick} />)}</div>
+        <div className="xp-menu__left">
+          {items.map((it, i) => it.to
+            ? <Folder key={it.label} item={it} slides={groups[i]} currentId={currentId} open={folder === i}
+                onOpen={() => setFolder(i)} onPick={onPick} />
+            : <MenuLink key={it.label} item={it} big onPick={onPick} />)}
+        </div>
         <div className="xp-menu__right">{menu.links?.map((it) => <MenuLink key={it.label} item={it} onPick={onPick} />)}</div>
       </div>
       <div className="xp-menu__foot">
@@ -217,21 +289,44 @@ export function DesktopIcon({ to, label, icon, image, color = "white" }: {
   );
 }
 
-/** Window frame with title bar. Minimise and close both return to `home`. */
+// Maximised or not, shared by every window so it carries across slides. The `xp-max`
+// class on <html> does the resizing in CSS.
+let maximised = false;
+const maxListeners = new Set<() => void>();
+function setMaximised(v: boolean) {
+  maximised = v;
+  document.documentElement.classList.toggle("xp-max", v);
+  maxListeners.forEach((l) => l());
+}
+function useMaximised() {
+  return React.useSyncExternalStore(
+    (cb) => { maxListeners.add(cb); return () => { maxListeners.delete(cb); }; },
+    () => maximised,
+    () => false,
+  );
+}
+
+/** Window frame with title bar. Minimise and close return to `home`; maximise fills the screen. */
 export function XpWindow({ title, home = DEFAULT_HOME, className = "", children }: {
   title: string; home?: string; className?: string; children: React.ReactNode;
 }) {
+  const max = useMaximised();
+  const toggle = () => setMaximised(!max);
   return (
     <div className={`xp-window ${className}`} role="dialog" aria-label={title}>
-      <div className="xp-window__bar">
+      <div className="xp-window__bar" onDoubleClick={toggle}>
         <DuckfeetLogo size={18} />
         <span className="xp-window__title">{title}</span>
         <a className="xp-btn" href={href(home)} aria-label="Minimise">
           <svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="7" width="5" height="1.6" fill="currentColor" /></svg>
         </a>
-        <span className="xp-btn" aria-hidden="true">
-          <svg viewBox="0 0 10 10"><rect x="1.8" y="1.8" width="6.4" height="6.4" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
-        </span>
+        <button type="button" className="xp-btn" aria-label={max ? "Restore" : "Maximise"} aria-pressed={max} onClick={toggle}>
+          {max ? (
+            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.4 1.4h5.2v5.2M1.4 3.4h5.2v5.2H1.4z" fill="none" stroke="currentColor" strokeWidth="1.3" /></svg>
+          ) : (
+            <svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.8" y="1.8" width="6.4" height="6.4" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
+          )}
+        </button>
         <a className="xp-btn xp-btn--close" href={href(home)} aria-label="Close">
           <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2 L8 8 M8 2 L2 8" stroke="currentColor" strokeWidth="1.6" /></svg>
         </a>
@@ -257,6 +352,7 @@ export const DESKTOP_CSS = `
 .xp { --xp-bar: clamp(34px, 4.6vh, 52px); --xp-chrome: 'Trebuchet MS', Tahoma, var(--inter);
   position: absolute; inset: 0; overflow: hidden; }
 .xp-wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.xp-qr-label { font: 700 22px var(--mono); fill: #383838; letter-spacing: 0.04em; text-transform: uppercase; }
 .xp-wallpaper--gray { filter: grayscale(1) brightness(0.62); }
 .xp-duck { transform-box: fill-box; transform-origin: 50% 100%; animation: xp-bob 3.3s ease-in-out infinite; }
 @keyframes xp-bob { 50% { transform: translateY(-2.5px) rotate(-3deg); } }
@@ -268,6 +364,10 @@ export const DESKTOP_CSS = `
 .deck:has(> .slide.active .xp) > .progress,
 .deck:has(> .slide.active .xp) > .slide-counter { display: none; }
 .deck:has(> .slide.active .xp) > .fullscreen-toggle { bottom: calc(clamp(34px, 4.6vh, 52px) + 12px); }
+
+/* The desktop stays put between slides: no fade, slide-up or staggered entry. */
+.slide:has(.xp) { transition: none; transform: none; }
+.slide.active .xp [data-anim], .slide.active .xp .stagger > * { animation: none; }
 
 .xp-taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: var(--xp-bar); z-index: 3;
   display: flex; align-items: stretch;
@@ -285,7 +385,8 @@ button.xp-start { border: 0; cursor: pointer; font: inherit; }
 
 .xp-menu { position: absolute; left: 0; bottom: var(--xp-bar); width: min(460px, 92vw); z-index: 4;
   display: flex; flex-direction: column; font-family: var(--xp-chrome); color: var(--ink);
-  border: 2px solid #0831D9; border-radius: 8px 8px 0 0; overflow: hidden; box-shadow: 4px 4px 14px rgba(0,0,0,0.45); }
+  border: 2px solid #0831D9; border-radius: 8px 8px 0 0; box-shadow: 4px 4px 14px rgba(0,0,0,0.45); }
+.xp-menu__head { border-radius: 6px 6px 0 0; }
 .xp-menu__head { display: flex; align-items: center; gap: 12px; padding: 10px 12px;
   background: linear-gradient(180deg, #1868CE 0%, #0E60CB 50%, #1D5BC6 100%); color: #fff;
   font-weight: 700; font-size: 18px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
@@ -312,6 +413,21 @@ button.xp-start { border: 0; cursor: pointer; font: inherit; }
 .xp-menu__foot a { display: flex; align-items: center; gap: 6px; color: #fff; text-decoration: none; font-size: 14px; }
 .xp-menu__foot a:hover { text-decoration: underline; }
 .xp-menu__power { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid #fff; border-radius: 4px; font-size: 13px; }
+
+button.xp-menu__item { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.xp-folder { position: relative; }
+.xp-folder--open > .xp-menu__item { background: #316AC5; color: #fff; }
+.xp-folder--open > .xp-menu__item .xp-menu__detail { color: #D3E5FA; }
+.xp-folder__icon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; }
+.xp-folder__arrow { margin-left: auto; font-size: 10px; opacity: 0.6; }
+.xp-folder__arrow--here { opacity: 1; color: #F59B3A; }
+.xp-flyout { position: absolute; left: calc(100% + 4px); top: -6px; z-index: 5; min-width: 300px; padding: 4px;
+  display: flex; flex-direction: column; background: #fff; border: 1px solid #7F9DB9; box-shadow: 3px 3px 8px rgba(0,0,0,0.35); }
+.xp-flyout__link { display: flex; align-items: center; gap: 10px; padding: 6px 10px; color: var(--ink); text-decoration: none; font-size: 14px; white-space: nowrap; }
+.xp-flyout__link:hover, .xp-flyout__link:focus-visible { background: #316AC5; color: #fff; outline: none; }
+.xp-flyout__link--here { font-weight: 700; }
+.xp-flyout__doc { flex: none; width: 13px; height: 16px; background: #fff; border: 1.5px solid var(--ink); border-radius: 1px 5px 1px 1px; }
+.xp-flyout__link--here .xp-flyout__doc { background: #F59B3A; }
 .xp-tasks { flex: 1; display: flex; align-items: center; padding: 0 10px; min-width: 0; }
 .xp-task { max-width: 26ch; padding: 4px 14px; border-radius: 3px; font-size: calc(var(--xp-bar) * 0.32);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -337,8 +453,9 @@ button.xp-start { border: 0; cursor: pointer; font: inherit; }
 .xp-window { position: absolute; z-index: 2; display: flex; flex-direction: column;
   border: 3px solid #0831D9; border-top: 0; border-radius: 9px 9px 0 0; background: var(--sand); color: var(--ink);
   box-shadow: 6px 8px 24px rgba(0,0,0,0.35); overflow: hidden; }
-.slide.active .xp-window { animation: xp-open 0.28s cubic-bezier(0.2,0.8,0.2,1) both; }
-@keyframes xp-open { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+.xp-max .xp-window--main { top: 0; left: 0; right: 0; bottom: var(--xp-bar); border-radius: 0; box-shadow: none; }
+button.xp-btn { padding: 0; cursor: pointer; }
+button.xp-btn:hover { filter: brightness(1.15); }
 .xp-window--main { top: 3vh; left: 4vw; right: 4vw; bottom: calc(var(--xp-bar) + 3vh); }
 .xp-window__bar { flex: none; display: flex; align-items: center; gap: 8px; height: clamp(30px, 3.6vh, 42px); padding: 0 6px 0 10px;
   background: linear-gradient(180deg, #0997FF 0%, #0053EE 10%, #0050EE 50%, #06F 88%, #0055E5 100%); color: #fff; }
@@ -356,7 +473,6 @@ a.xp-btn:hover { filter: brightness(1.15); }
 
 .xp-shutdown { top: 50%; left: 50%; width: min(560px, 80vw); transform: translate(-50%, -50%);
   border: 0; border-radius: 6px; background: #5A7EDC; color: #fff; text-align: center; }
-.slide.active .xp-shutdown { animation: none; }
 .xp-shutdown .xp-window__bar { background: #0B3BB5; height: 56px; padding: 0 18px; }
 .xp-shutdown .xp-window__title { font-size: 22px; }
 .xp-shutdown .xp-window__body { padding: 28px 32px 0; font-family: var(--xp-chrome); font-weight: 700;

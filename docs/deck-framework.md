@@ -143,6 +143,8 @@ Common fields:
 - `leftColor`, `rightColor`: panel colors for split templates.
 - `image`: full-bleed image for image templates.
 - `imagePosition`: CSS object-position for image templates when needed.
+- `label`: the slide's name in navigation, such as the desktop Start menu folders.
+  Defaults to the slide id with dashes turned into spaces.
 - `scrim`: darkness of the `title` template's overlay, `0`–`1` (default `0.66`). Raise it
   to around `0.88` when the hero image is a busy screenshot, or the headline competes
   with text in the image.
@@ -177,13 +179,21 @@ Templates are registered in `src/deck/templates/index.ts`.
 The start button, the window close and minimise buttons, and the shutdown dialog's
 Quack button link to the slide named by `home` (default `desktop`). On these three
 templates the click-to-advance edge zones are switched off, so they do not cover
-the icons; arrow keys still step through the deck.
+the icons; arrow keys still step through the deck. Slides on these templates switch
+off the slide transition and entry animations, so moving between windows is instant.
+
+The window's maximise button, or a double-click on its title bar, fills the screen
+above the taskbar. The state holds across slides until restored.
 
 Add `startMenu:` to `talk.yaml` to turn the start button into a working Start menu.
-`items` (left column) jump to slides with `to:`; `links` (right column) open `url:`
-in a new tab; `turnOff:` names the slide behind the Turn Off button. Each entry takes
+`items` (left column) with `to:` are folders: hovering one opens a flyout listing the
+slides from that slide up to the next item's slide, by `label`, with the current slide
+marked. `links` (right column) open `url:` in a new tab; `turnOff:` names the slide behind the Turn Off button. Each entry takes
 `label`, optional `detail` (left column only) and `icon`. Without `startMenu`, the
 start button links to the desktop. See `src/talks/xebia-motherduck/talk.yaml`.
+
+When `talk.yaml` sets `slideUrl`, the large cloud on the wallpaper holds a "Follow
+along" QR code for that URL.
 
 The ducks in the wallpaper pond are `public/desktop/duck-simple-white.svg` and
 `duck-simple-small-yellow.svg`, copied unchanged from the MotherDuck illustration
