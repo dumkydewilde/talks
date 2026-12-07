@@ -3,6 +3,9 @@
 // template/component classes the MDX authoring layer needs.
 
 import { TOKENS } from "./tokens";
+import { DESKTOP_CSS } from "../components/Desktop";
+import { FLOW_CSS } from "../components/Flow";
+import { VIDEO_CSS } from "../components/Video";
 
 export const DECK_CSS = `
 @font-face {
@@ -128,6 +131,9 @@ html, body, #root {
 .prose ul { list-style: none; display: flex; flex-direction: column; gap: clamp(8px, 0.8vw, 14px); }
 .prose li { position: relative; padding-left: 1.4em; font-family: var(--inter); font-weight: 300; font-size: clamp(15px, 1.4vw, 22px); line-height: 1.5; }
 .prose li::before { content: ""; position: absolute; left: 0; top: 0.4em; width: 0.7em; height: 0.7em; background: var(--sky); border: 2px solid var(--ink); }
+.prose ol { list-style: decimal; padding-left: 1.2em; }
+.prose ol li { padding-left: 0.3em; }
+.prose ol li::before { content: none; }
 .prose code.inline { font-family: var(--mono); font-size: 0.85em; background: var(--code-header); border: 1px solid var(--rule); border-radius: 3px; padding: 0.05em 0.35em; }
 .prose strong { font-weight: 600; }
 
@@ -283,4 +289,4 @@ html, body, #root {
   .slide { transition: opacity 0.3s ease; }
   .slide.active [data-anim], .slide.active .stagger > * { animation: a-fade-up 0.3s ease both; transform: none !important; }
 }
-`;
+` + DESKTOP_CSS + FLOW_CSS + VIDEO_CSS;

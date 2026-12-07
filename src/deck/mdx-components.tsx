@@ -19,6 +19,9 @@ import { Mermaid } from "./components/Mermaid";
 import { AgentLoop } from "./components/AgentLoop";
 import { DumbbellChart } from "./components/DumbbellChart";
 import { OptimizationTriangle } from "./components/OptimizationTriangle";
+import { DesktopIcon } from "./components/Desktop";
+import { Flow, Step } from "./components/Flow";
+import { Video } from "./components/Video";
 
 function langOf(className?: string): CodeLanguage {
   const m = /language-(\w+)/.exec(className ?? "");
@@ -47,5 +50,5 @@ export const MDX_COMPONENTS = {
   Left, Right, Top, Bottom, Center, Block,
   // component vocabulary
   CodeBlock, Terminal, Chrome, ChatTerminal, ChatBubble, Image, Icon, QR, Callout, Stat, Link, Rule, Carousel,
-  LoopDiagram, AgentLoop, Mermaid, DumbbellChart, OptimizationTriangle,
+  LoopDiagram, AgentLoop, Mermaid, DumbbellChart, OptimizationTriangle, DesktopIcon, Flow, Step, Video,
 };

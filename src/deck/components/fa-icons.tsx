@@ -8,7 +8,7 @@ import {
   FaArrowUpRightFromSquare, FaEnvelope, FaDatabase, FaCode, FaBook,
   FaFilePdf, FaCheck, FaArrowRight, FaRss,
   FaBrain, FaSitemap, FaDiagramProject, FaWaveSquare, FaListCheck,
-  FaTerminal, FaPlug, FaShieldHalved, FaLaptop, FaCloud,
+  FaTerminal, FaPlug, FaShieldHalved, FaLaptop, FaCloud, FaTrashCan, FaUser, FaFolder, FaFolderOpen,
 } from "react-icons/fa6";
 
 export type IconComponent = React.ComponentType<{ size?: number | string; color?: string }>;
@@ -42,6 +42,10 @@ export const FA_ICONS: Record<string, IconComponent> = {
   shield: FaShieldHalved,
   laptop: FaLaptop,
   cloud: FaCloud,
+  trash: FaTrashCan,
+  user: FaUser,
+  folder: FaFolder,
+  "folder-open": FaFolderOpen,
 };
 
 /** Pick a brand/link icon from a URL host. Falls back to a generic external-link glyph. */

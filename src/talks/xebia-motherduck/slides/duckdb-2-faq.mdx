@@ -1,0 +1,35 @@
+---
+label: "DuckDB 2.0: questions"
+template: window
+title: DuckDB · 2.0 FAQ
+---
+
+### DuckDB 2.0
+# Before you ask.
+
+<div className="faq-grid">
+<div>
+
+#### Do I have to migrate anything?
+No. MotherDuck already runs 2.0 and async I/O is on by default.
+
+#### Do I need to upgrade my client?
+Use DuckDB 2.0.1 or later for the new optimizations. Clients on 1.4 and 1.5 still connect, without them. 2.0.0 clients can't connect.
+
+#### How long is 1.x supported?
+1.4 LTS until March 2027, 1.5 until May 2027.
+
+</div>
+<div>
+
+#### Anything new besides speed?
+Data-modifying CTEs, so one `WITH` query can run several inserts and updates, and functions that modify JSON.
+
+#### How was the rollout tested?
+Over 100 million queries and over 100,000 databases validated before release.
+
+#### Native storage or DuckLake?
+Native storage for most workloads: about twice as fast in medium-scale benchmarks. DuckLake for very large datasets and open table formats.
+
+</div>
+</div>

@@ -143,6 +143,8 @@ Common fields:
 - `leftColor`, `rightColor`: panel colors for split templates.
 - `image`: full-bleed image for image templates.
 - `imagePosition`: CSS object-position for image templates when needed.
+- `label`: the slide's name in navigation, such as the desktop Start menu folders.
+  Defaults to the slide id with dashes turned into spaces.
 - `scrim`: darkness of the `title` template's overlay, `0`–`1` (default `0.66`). Raise it
   to around `0.88` when the hero image is a busy screenshot, or the headline competes
   with text in the image.
@@ -166,6 +168,36 @@ Templates are registered in `src/deck/templates/index.ts`.
 - `three-block`: three card blocks.
 - `four-block`: four card blocks.
 - `five-block`: five card blocks.
+- `desktop`: retro desktop with sky, hills and a taskbar. The body is a list of
+  `<DesktopIcon>` shortcuts. Use `src/talks/xebia-motherduck/` as the example.
+- `window`: the slide body inside a window frame on the desktop. `title` names the
+  window and taskbar button; `align: center` centres the content.
+  `layout:` names another template (`four-block`, `golden-split`, ...) to render inside
+  the window with its usual slots and frontmatter.
+- `shutdown`: greyed-out desktop with a "turn off" dialog. The body is the message.
+
+The start button, the window close and minimise buttons, and the shutdown dialog's
+Quack button link to the slide named by `home` (default `desktop`). On these three
+templates the click-to-advance edge zones are switched off, so they do not cover
+the icons; arrow keys still step through the deck. Slides on these templates switch
+off the slide transition and entry animations, so moving between windows is instant.
+
+The window's maximise button, or a double-click on its title bar, fills the screen
+above the taskbar. The state holds across slides until restored.
+
+Add `startMenu:` to `talk.yaml` to turn the start button into a working Start menu.
+`items` (left column) with `to:` are folders: hovering one opens a flyout listing the
+slides from that slide up to the next item's slide, by `label`, with the current slide
+marked. `links` (right column) open `url:` in a new tab; `turnOff:` names the slide behind the Turn Off button. Each entry takes
+`label`, optional `detail` (left column only) and `icon`. Without `startMenu`, the
+start button links to the desktop. See `src/talks/xebia-motherduck/talk.yaml`.
+
+When `talk.yaml` sets `slideUrl`, the large cloud on the wallpaper holds a "Follow
+along" QR code for that URL.
+
+The ducks in the wallpaper pond are `public/desktop/duck-simple-white.svg` and
+`duck-simple-small-yellow.svg`, copied unchanged from the MotherDuck illustration
+library (`basics/side-view/`).
 
 ## Slots
 
@@ -210,7 +242,8 @@ not import them.
 - `<Link url label icon>`: external link pill with auto-detected or explicit icon.
 - `<Rule accent>`: short colored accent rule. Markdown `---` maps to this.
 - `<Carousel interval objectFit>`: auto-advancing carousel around child slides/images.
-- `<LoopDiagram interval>`: animated agentic-loop diagram.
+- `<LoopDiagram interval vh>`: animated agentic-loop diagram. `vh` caps its height
+  (default 64); use about 54 inside a `window` slide.
 - `<Mermaid chart code caption maxWidth>`: Mermaid diagram rendered to SVG at load time,
   themed to the brand palette. `chart` is the diagram text; add `code` to show the source
   beside the picture. Mermaid is ~500 kB and is imported dynamically, so decks that never
@@ -218,6 +251,16 @@ not import them.
 - `<DumbbellChart rows min max unit deltaUnit startLabel endLabel accent ticks>`:
   before/after dumbbell chart with sensible defaults.
 - `<OptimizationTriangle vertices center>`: three-way trade-off diagram.
+- `<Flow loopFrom loopTo loopLabel>` with `<Step title tag color>` children: numbered
+  workflow diagram. Steps sit in a row joined by arrows; `loopFrom` and `loopTo` (1-based)
+  draw a dashed arrow back from one step to an earlier one. The step body is its
+  description. Example: `src/talks/xebia-motherduck/slides/demo-insights.mdx`.
+- `<Video src poster maxWidth label>`: muted, looping video from `public/` that plays only
+  while its slide is active. Wrap it in `<Chrome title>` for a window frame. Shows a
+  "not found" note instead of a blank box when the file is missing.
+- `<DesktopIcon to label icon image color>`: desktop shortcut for the `desktop`
+  template. `to` is a slide id; `icon` is a duck icon name or `fa:<name>`; `image` is a
+  file in `public/`; `color` is a palette name for the tile.
 
 Duck icon names are defined in `src/deck/components/Icon.tsx`. Font Awesome icon names
 are the curated keys in `src/deck/components/fa-icons.tsx`, used as `fa:github`,

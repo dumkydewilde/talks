@@ -77,6 +77,12 @@ type Talk = {
 
 const talks: Talk[] = [
   {
+    slug: "xebia-motherduck",
+    title: "MotherDuck, from the Inside",
+    eyebrow: "Xebia · TBD",
+    subtitle: "A retro desktop tour of DuckDB, MotherDuck, Dives and agents. Click an icon to open a section.",
+  },
+  {
     slug: "data-outpost-2026",
     title: "Moving Your Warehouse",
     eyebrow: "Data Outpost workshop · 2026",

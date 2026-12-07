@@ -35,7 +35,8 @@ const WIRE_PATHS: Record<LoopPhase["activeWire"], string> = {
   w6: "M 696 444 L 570 444",
 };
 
-export function LoopDiagram({ interval = 1700 }: { interval?: number }) {
+/** `vh` caps the diagram height as a share of the viewport; lower it inside a window. */
+export function LoopDiagram({ interval = 1700, vh = 64 }: { interval?: number; vh?: number }) {
   const [phase, setPhase] = useState(0);
   useEffect(() => {
     const id = window.setInterval(() => setPhase((p) => (p + 1) % LOOP_PHASES.length), interval);
@@ -54,7 +55,7 @@ export function LoopDiagram({ interval = 1700 }: { interval?: number }) {
       data-anim="fade-up"
       style={{
         position: "relative",
-        width: "min(96%, calc(64vh * 1.655), 1180px)",
+        width: `min(96%, calc(${vh}vh * 1.655), 1180px)`,
         aspectRatio: "960 / 580",
         margin: "0 auto",
       }}

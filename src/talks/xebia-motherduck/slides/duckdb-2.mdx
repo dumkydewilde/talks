@@ -1,0 +1,16 @@
+---
+label: "DuckDB 2.0 on MotherDuck"
+template: window
+title: DuckDB · 2.0
+layout: four-block
+---
+
+<Top>
+### DuckDB 2.0 is live on MotherDuck
+# Faster, with nothing to change.
+</Top>
+
+<Block icon="fa:wave-square" title="30% faster cold queries" color="sky">TPC-H and TPC-DS cold reads on AWS and Azure, some up to 60%. The gain comes from async I/O, on by default.</Block>
+<Block icon="fa:database" title="40% faster loads" color="sun">Parquet loads up to 40% faster, CSV reads 490%, JSON and other formats around 25%.</Block>
+<Block icon="fa:cloud" title="Up to 300% faster DuckLake" color="garden">Cold DuckLake reads. Native storage is still about twice as fast at medium scale; DuckLake wins on very large data.</Block>
+<Block icon="dives" title="Dives and MCP too" color="watermelon">Dives and answers through the MCP server get faster without a redeploy.</Block>
