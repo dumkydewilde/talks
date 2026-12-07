@@ -351,6 +351,8 @@ button.xp-start { border: 0; cursor: pointer; font: inherit; }
 a.xp-btn:hover { filter: brightness(1.15); }
 .xp-window__body { flex: 1; min-height: 0; overflow: auto; padding: clamp(24px, 3.4vw, 64px) clamp(28px, 5vw, 96px); }
 .xp-window__body.tmpl-center { justify-content: center; }
+.xp-window__body--layout { display: flex; flex-direction: column; justify-content: center; }
+.xp-window__body--layout:has(> .split-frame) { padding: 0; }
 
 .xp-shutdown { top: 50%; left: 50%; width: min(560px, 80vw); transform: translate(-50%, -50%);
   border: 0; border-radius: 6px; background: #5A7EDC; color: #fff; text-align: center; }

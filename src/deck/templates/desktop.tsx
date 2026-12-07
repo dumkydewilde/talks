@@ -7,6 +7,7 @@
 import * as React from "react";
 import { Wallpaper, Taskbar, XpWindow, ShutdownButtons, DEFAULT_HOME } from "../components/Desktop";
 import type { TemplateProps } from "./types";
+import { TEMPLATES } from "./index";
 
 const homeOf = (fm: TemplateProps["fm"]) => (fm.home as string | undefined) ?? DEFAULT_HOME;
 
@@ -22,12 +23,17 @@ export function Desktop({ fm, children }: TemplateProps) {
 
 export function Window({ fm, children }: TemplateProps) {
   const title = (fm.title as string | undefined) ?? "Untitled";
-  const layout = fm.align === "center" ? "tmpl-center" : "tmpl-top";
+  // `layout:` names another template (four-block, golden-split, ...) to render inside
+  // the window. TEMPLATES is read at render time, so the import cycle with ./index is safe.
+  const Inner = typeof fm.layout === "string" ? TEMPLATES[fm.layout]?.Component : undefined;
+  const prose = fm.align === "center" ? "tmpl-center" : "tmpl-top";
   return (
     <div className="xp">
       <Wallpaper />
       <XpWindow title={title} home={homeOf(fm)} className="xp-window--main">
-        <div className={`xp-window__body ${layout} prose stagger`}>{children}</div>
+        {Inner
+          ? <div className="xp-window__body xp-window__body--layout"><Inner fm={fm}>{children}</Inner></div>
+          : <div className={`xp-window__body ${prose} prose stagger`}>{children}</div>}
       </XpWindow>
       <Taskbar home={homeOf(fm)} task={title} />
     </div>

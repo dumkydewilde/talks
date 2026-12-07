@@ -170,6 +170,8 @@ Templates are registered in `src/deck/templates/index.ts`.
   `<DesktopIcon>` shortcuts. Use `src/talks/xebia-motherduck/` as the example.
 - `window`: the slide body inside a window frame on the desktop. `title` names the
   window and taskbar button; `align: center` centres the content.
+  `layout:` names another template (`four-block`, `golden-split`, ...) to render inside
+  the window with its usual slots and frontmatter.
 - `shutdown`: greyed-out desktop with a "turn off" dialog. The body is the message.
 
 The start button, the window close and minimise buttons, and the shutdown dialog's
@@ -230,7 +232,8 @@ not import them.
 - `<Link url label icon>`: external link pill with auto-detected or explicit icon.
 - `<Rule accent>`: short colored accent rule. Markdown `---` maps to this.
 - `<Carousel interval objectFit>`: auto-advancing carousel around child slides/images.
-- `<LoopDiagram interval>`: animated agentic-loop diagram.
+- `<LoopDiagram interval vh>`: animated agentic-loop diagram. `vh` caps its height
+  (default 64); use about 54 inside a `window` slide.
 - `<Mermaid chart code caption maxWidth>`: Mermaid diagram rendered to SVG at load time,
   themed to the brand palette. `chart` is the diagram text; add `code` to show the source
   beside the picture. Mermaid is ~500 kB and is imported dynamically, so decks that never

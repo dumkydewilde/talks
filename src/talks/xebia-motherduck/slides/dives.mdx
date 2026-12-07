@@ -1,9 +1,26 @@
 ---
 template: window
 title: Dives
+layout: golden-split
 ---
 
-### Data apps
-# Dives
+<Left>
+### Dives
+# Answers become live apps.
+A Dive is a single React component backed by live SQL. Filters, charts and tables all run on the warehouse, and you share it like a URL.
 
-> Placeholder: write this section.
+Your agent builds it from the same conversation, in minutes, without a BI ticket.
+
+> Not every prototype should become a permanent dashboard. Keep the ones that prove useful, give them an owner, retire the rest.
+</Left>
+
+<Right>
+<Carousel interval={1800}>
+<Block image="dive-example-jobs.png" caption="Jobs distribution explorer" />
+<Block image="dive-example-spotify.png" caption="Spotify tracks (114k rows)" />
+<Block image="dive-example-data-ai-events.png" caption="Data & AI events explorer" />
+<Block image="dive-example-anadarko-basin.png" caption="Anadarko Basin operations" />
+<Block image="dive-example-duckdb-code-atlas.png" caption="DuckDB code atlas" />
+<Block image="dive-example-night-sky-atlas.png" caption="Night sky atlas" />
+</Carousel>
+</Right>

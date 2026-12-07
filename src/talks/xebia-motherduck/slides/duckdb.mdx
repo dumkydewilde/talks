@@ -4,6 +4,15 @@ title: DuckDB
 ---
 
 ### The engine
-# DuckDB
+# Analytics without a server.
+DuckDB is an in-process, columnar SQL database. It runs inside Python, the CLI or the browser, and queries Parquet, CSV and JSON where they sit.
 
-> Placeholder: write this section.
+```sql
+-- No load step: query the files where they are
+SELECT carrier, avg(dep_delay) AS avg_delay
+FROM 'flights/*.parquet'
+GROUP BY ALL
+ORDER BY avg_delay DESC;
+```
+
+> The question for this room: what happens when that laptop has to become a team?
