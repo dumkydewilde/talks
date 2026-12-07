@@ -6,6 +6,7 @@ import * as React from "react";
 import { DuckfeetLogo } from "../engine/Slide";
 import { Icon } from "./Icon";
 import { paletteVar } from "../engine/tokens";
+import { TalkConfigContext } from "../engine/talk-config";
 
 /** Slide id the start button and window close buttons return to. */
 export const DEFAULT_HOME = "desktop";
@@ -23,23 +24,26 @@ function Cloud({ x, y, s }: { x: number; y: number; s: number }) {
   );
 }
 
-/** A yellow duck facing left, waterline at local y=0. `delay` offsets its bobbing. */
-function Duck({ x, y, s, delay = 0 }: { x: number; y: number; s: number; delay?: number }) {
+/**
+ * A brand duck from public/desktop/ (copied verbatim from the MotherDuck illustration
+ * library), floating with its waterline at local y=0. `w` is its width in wallpaper units.
+ */
+function Duck({ src, x, y, w, ratio, delay = 0 }: {
+  src: string; x: number; y: number; w: number; ratio: number; delay?: number;
+}) {
+  const h = w / ratio;
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M-34 6 Q-20 2 -6 6 Q8 10 22 6" fill="none" stroke="#E8F4FF" strokeWidth="2" strokeLinecap="round" opacity="0.8" />
-      <g className="xp-duck" style={{ animationDelay: `${delay}s` }} stroke="#383838" strokeWidth="2" strokeLinejoin="round">
-        <path d="M-26 2 C-30 -10 -22 -20 -6 -19 C8 -18 18 -14 26 -24 C30 -14 30 -4 24 2 Z" fill="#FFDE00" />
-        <path d="M-4 -12 C6 -15 14 -11 16 -5 C8 -3 0 -5 -4 -12 Z" fill="#F2C200" strokeWidth="1.5" />
-        <circle cx="-20" cy="-27" r="11" fill="#FFDE00" />
-        <path d="M-30 -29 C-38 -30 -42 -26 -40 -23 C-36 -22 -32 -23 -29 -24 Z" fill="#FF9538" />
-        <circle cx="-23" cy="-30" r="1.8" fill="#383838" stroke="none" />
+    <g transform={`translate(${x} ${y})`}>
+      <g className="xp-duck" style={{ animationDelay: `${delay}s` }}>
+        <image href={`${import.meta.env.BASE_URL}desktop/${src}`} x={-w / 2} y={-h * 0.92} width={w} height={h} />
       </g>
+      <path d={`M${-w * 0.42} 2 Q${-w * 0.2} -2 0 2 Q${w * 0.2} 6 ${w * 0.42} 2`} fill="none" stroke="#E8F4FF"
+        strokeWidth="2" strokeLinecap="round" opacity="0.85" />
     </g>
   );
 }
 
-/** Pond in the bottom-right corner: reeds, a lily pad, two ducks and a duckling. */
+/** Pond in the bottom-right corner: reeds, a lily pad, a mother duck and two ducklings. */
 function Pond() {
   return (
     <g>
@@ -53,9 +57,9 @@ function Pond() {
           <ellipse cx={x2} cy={y2 + 8} rx="4.5" ry="11" fill="#7A4E2A" />
         </g>
       ))}
-      <Duck x={1200} y={802} s={1.15} />
-      <Duck x={1296} y={796} s={1.05} delay={-1.1} />
-      <Duck x={1362} y={806} s={0.62} delay={-2.2} />
+      <Duck src="duck-simple-white.svg" ratio={216 / 157} x={1215} y={806} w={104} />
+      <Duck src="duck-simple-small-yellow.svg" ratio={101 / 74} x={1310} y={810} w={50} delay={-1.1} />
+      <Duck src="duck-simple-small-yellow.svg" ratio={101 / 74} x={1374} y={806} w={46} delay={-2.2} />
     </g>
   );
 }
@@ -109,14 +113,86 @@ function Clock() {
 
 /** Bottom taskbar. `task` names the open window, shown as a pressed task button. */
 export function Taskbar({ home = DEFAULT_HOME, task }: { home?: string; task?: string }) {
+  const menu = React.useContext(TalkConfigContext).startMenu as StartMenuConfig | undefined;
+  const [open, setOpen] = React.useState(false);
+  const ref = React.useRef<HTMLDivElement>(null);
+
+  // Close on navigation, Escape, or a click anywhere outside the start button and menu.
+  React.useEffect(() => {
+    if (!open) return;
+    const close = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    const onDown = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) close(); };
+    window.addEventListener("hashchange", close);
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onDown);
+    return () => {
+      window.removeEventListener("hashchange", close);
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onDown);
+    };
+  }, [open]);
+
+  const logo = <><DuckfeetLogo size={26} /><span>quack</span></>;
   return (
-    <div className="xp-taskbar">
-      <a className="xp-start" href={href(home)} title="Back to the desktop">
-        <DuckfeetLogo size={26} />
-        <span>quack</span>
-      </a>
+    <div className="xp-taskbar" ref={ref}>
+      {menu ? (
+        <button type="button" className={`xp-start ${open ? "xp-start--open" : ""}`} aria-expanded={open}
+          aria-haspopup="menu" onClick={() => setOpen((o) => !o)}>{logo}</button>
+      ) : (
+        <a className="xp-start" href={href(home)} title="Back to the desktop">{logo}</a>
+      )}
+      {menu && open && <StartMenu menu={menu} home={home} onPick={() => setOpen(false)} />}
       <div className="xp-tasks">{task && <span className="xp-task">{task}</span>}</div>
       <Clock />
+    </div>
+  );
+}
+
+/** A start menu entry: `to` jumps to a slide, `url` opens a new tab. */
+type MenuItem = { label: string; detail?: string; icon?: string; to?: string; url?: string };
+
+/** talk.yaml `startMenu:`. Without it, the start button just links to the desktop. */
+type StartMenuConfig = {
+  user?: string;
+  avatar?: string;
+  /** Left column, usually the deck's sections. */
+  items?: MenuItem[];
+  /** Right column, usually external links. */
+  links?: MenuItem[];
+  /** Slide id for the "Turn Off" button; omit to hide it. */
+  turnOff?: string;
+};
+
+function MenuLink({ item, big, onPick }: { item: MenuItem; big?: boolean; onPick: () => void }) {
+  const external = !item.to && Boolean(item.url);
+  return (
+    <a className={`xp-menu__item ${big ? "xp-menu__item--big" : ""}`} role="menuitem" onClick={onPick}
+      href={item.to ? href(item.to) : item.url} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
+      {item.icon && <span className="xp-menu__icon"><Icon name={item.icon} size={big ? 26 : 18} color="var(--ink)" /></span>}
+      <span>
+        <span className="xp-menu__label">{item.label}</span>
+        {big && item.detail && <span className="xp-menu__detail">{item.detail}</span>}
+      </span>
+    </a>
+  );
+}
+
+function StartMenu({ menu, home, onPick }: { menu: StartMenuConfig; home: string; onPick: () => void }) {
+  return (
+    <div className="xp-menu" role="menu">
+      <div className="xp-menu__head">
+        {menu.avatar && <img src={`${import.meta.env.BASE_URL}${menu.avatar}`} alt="" />}
+        <span>{menu.user}</span>
+      </div>
+      <div className="xp-menu__cols">
+        <div className="xp-menu__left">{menu.items?.map((it) => <MenuLink key={it.label} item={it} big onPick={onPick} />)}</div>
+        <div className="xp-menu__right">{menu.links?.map((it) => <MenuLink key={it.label} item={it} onPick={onPick} />)}</div>
+      </div>
+      <div className="xp-menu__foot">
+        <a href={href(home)} onClick={onPick}><span className="xp-menu__power" style={{ background: "#E8B21D" }}>⇦</span>Log Off</a>
+        {menu.turnOff && <a href={href(menu.turnOff)} onClick={onPick}><span className="xp-menu__power" style={{ background: "#D9422B" }}>⏻</span>Turn Off</a>}
+      </div>
     </div>
   );
 }
@@ -204,6 +280,38 @@ export const DESKTOP_CSS = `
 .xp-start span { font-style: italic; font-weight: 700; font-size: calc(var(--xp-bar) * 0.5);
   text-shadow: 1px 1px 2px rgba(0,0,0,0.5); letter-spacing: 0.01em; }
 .xp-start:hover { filter: brightness(1.08); }
+button.xp-start { border: 0; cursor: pointer; font: inherit; }
+.xp-start--open { filter: brightness(0.88); box-shadow: inset 2px 2px 4px rgba(0,0,0,0.4); }
+
+.xp-menu { position: absolute; left: 0; bottom: var(--xp-bar); width: min(460px, 92vw); z-index: 4;
+  display: flex; flex-direction: column; font-family: var(--xp-chrome); color: var(--ink);
+  border: 2px solid #0831D9; border-radius: 8px 8px 0 0; overflow: hidden; box-shadow: 4px 4px 14px rgba(0,0,0,0.45); }
+.xp-menu__head { display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  background: linear-gradient(180deg, #1868CE 0%, #0E60CB 50%, #1D5BC6 100%); color: #fff;
+  font-weight: 700; font-size: 18px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+.xp-menu__head img { width: 48px; height: 48px; object-fit: cover; border: 2px solid #fff; border-radius: 4px; }
+.xp-menu__cols { display: grid; grid-template-columns: 1.15fr 1fr; border-top: 2px solid #F59B3A; }
+.xp-menu__left, .xp-menu__right { display: flex; flex-direction: column; padding: 6px; gap: 2px; }
+.xp-menu__left { background: #fff; }
+.xp-menu__right { background: #D3E5FA; border-left: 1px solid #95BDEE; }
+.xp-menu__item { display: flex; align-items: center; gap: 10px; padding: 5px 6px; border-radius: 2px;
+  color: inherit; text-decoration: none; font-size: 14px; }
+.xp-menu__item--big { padding: 7px 6px; }
+.xp-menu__item:hover, .xp-menu__item:focus-visible { background: #316AC5; color: #fff; outline: none; }
+.xp-menu__item:hover .xp-menu__detail, .xp-menu__item:focus-visible .xp-menu__detail { color: #D3E5FA; }
+.xp-menu__item:hover svg, .xp-menu__item:focus-visible svg { color: var(--ink); }
+.xp-menu__icon { flex: none; display: grid; place-items: center; width: 34px; height: 34px;
+  background: var(--sand); border: 1.5px solid var(--ink); border-radius: 6px; }
+.xp-menu__item:not(.xp-menu__item--big) .xp-menu__icon { width: 26px; height: 26px; }
+.xp-menu__icon img { width: 100%; height: 100%; object-fit: contain; }
+.xp-menu__label { display: block; }
+.xp-menu__item--big .xp-menu__label { font-weight: 700; }
+.xp-menu__detail { display: block; font-size: 12px; color: #6B6B6B; }
+.xp-menu__foot { display: flex; justify-content: flex-end; gap: 18px; padding: 8px 12px;
+  background: linear-gradient(180deg, #1868CE 0%, #0E60CB 50%, #1D5BC6 100%); }
+.xp-menu__foot a { display: flex; align-items: center; gap: 6px; color: #fff; text-decoration: none; font-size: 14px; }
+.xp-menu__foot a:hover { text-decoration: underline; }
+.xp-menu__power { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid #fff; border-radius: 4px; font-size: 13px; }
 .xp-tasks { flex: 1; display: flex; align-items: center; padding: 0 10px; min-width: 0; }
 .xp-task { max-width: 26ch; padding: 4px 14px; border-radius: 3px; font-size: calc(var(--xp-bar) * 0.32);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;

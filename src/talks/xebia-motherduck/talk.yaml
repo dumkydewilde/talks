@@ -6,3 +6,23 @@ event: Xebia
 date: TBD
 slideUrl: https://dumkydewilde.github.io/talks/xebia-motherduck/
 handle: "@dumkydewilde"
+
+# Start menu behind the "quack" button. items jump to slides; links open in a new tab.
+startMenu:
+  user: Dumky de Wilde
+  avatar: dumky-profile.jpeg
+  turnOff: shutdown
+  items:
+    - { label: About me, detail: From Xebia to MotherDuck, icon: "fa:user", to: about }
+    - { label: DuckDB, detail: The engine, icon: "fa:database", to: duckdb }
+    - { label: MotherDuck, detail: The platform, icon: hybrid, to: motherduck }
+    - { label: Dives, detail: Data apps, icon: dives, to: dives }
+    - { label: Agents & MCP, detail: AI on your data, icon: mcp, to: agents }
+    - { label: Demo, detail: Live, icon: "fa:terminal", to: demo }
+  links:
+    - { label: motherduck.com, icon: "fa:globe", url: "https://motherduck.com" }
+    - { label: MotherDuck docs, icon: "fa:book", url: "https://motherduck.com/docs/" }
+    - { label: MotherDuck on Azure, icon: "fa:cloud", url: "https://motherduck.com/blog/motherduck-is-now-on-microsoft-azure/" }
+    - { label: duckdb.org, icon: "fa:database", url: "https://duckdb.org" }
+    - { label: My GitHub, icon: "fa:github", url: "https://github.com/dumkydewilde" }
+    - { label: These slides, icon: "fa:code", url: "https://github.com/dumkydewilde/talks" }

@@ -5,8 +5,9 @@ import { useState, useEffect, useCallback, Fragment } from "react";
 import { DECK_CSS } from "./deck-css";
 import { SlideRenderer } from "./SlideRenderer";
 import type { LoadedSlide } from "./loadSlides";
+import { TalkConfigContext, type TalkConfig } from "./talk-config";
 
-export type TalkConfig = { title?: string; [key: string]: unknown };
+export type { TalkConfig };
 
 // Resolve a URL hash to a slide index. Accepts a slide id (#trap-catch) or a
 // 1-based number (#3). Unknown/empty → first slide.
@@ -96,6 +97,7 @@ export function Deck({ slides, config }: { slides: LoadedSlide[]; config?: TalkC
   return (
     <Fragment>
       <style>{DECK_CSS}</style>
+      <TalkConfigContext.Provider value={config ?? {}}>
       <div className="deck">
         {slides.map((slide, i) => (
           <SlideRenderer key={slide.id} slide={slide} index={i} active={i === current} />
@@ -116,6 +118,7 @@ export function Deck({ slides, config }: { slides: LoadedSlide[]; config?: TalkC
           )}
         </button>
       </div>
+      </TalkConfigContext.Provider>
     </Fragment>
   );
 }

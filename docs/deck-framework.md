@@ -177,6 +177,16 @@ Quack button link to the slide named by `home` (default `desktop`). On these thr
 templates the click-to-advance edge zones are switched off, so they do not cover
 the icons; arrow keys still step through the deck.
 
+Add `startMenu:` to `talk.yaml` to turn the start button into a working Start menu.
+`items` (left column) jump to slides with `to:`; `links` (right column) open `url:`
+in a new tab; `turnOff:` names the slide behind the Turn Off button. Each entry takes
+`label`, optional `detail` (left column only) and `icon`. Without `startMenu`, the
+start button links to the desktop. See `src/talks/xebia-motherduck/talk.yaml`.
+
+The ducks in the wallpaper pond are `public/desktop/duck-simple-white.svg` and
+`duck-simple-small-yellow.svg`, copied unchanged from the MotherDuck illustration
+library (`basics/side-view/`).
+
 ## Slots
 
 Slots are positional wrappers. Use only the slots a template expects.
