@@ -1,0 +1,13 @@
+# Home screen: every icon jumps to the first slide of its section
+- desktop
+
+# Sections, in arrow-key order
+- about
+- duckdb
+- motherduck
+- dives
+- agents
+- demo
+
+# Closer, behind the Recycle Bin icon
+- shutdown

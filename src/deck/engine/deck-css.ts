@@ -3,6 +3,7 @@
 // template/component classes the MDX authoring layer needs.
 
 import { TOKENS } from "./tokens";
+import { DESKTOP_CSS } from "../components/Desktop";
 
 export const DECK_CSS = `
 @font-face {
@@ -283,4 +284,4 @@ html, body, #root {
   .slide { transition: opacity 0.3s ease; }
   .slide.active [data-anim], .slide.active .stagger > * { animation: a-fade-up 0.3s ease both; transform: none !important; }
 }
-`;
+` + DESKTOP_CSS;
