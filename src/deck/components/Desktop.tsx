@@ -36,8 +36,7 @@ function QrCloud({ url, x, y }: { url: string; x: number; y: number }) {
       <ellipse cx="95" cy="15" rx="100" ry="85" fill="#F3F6FB" />
       <ellipse cx="0" cy="-20" rx="115" ry="112" fill="#F3F6FB" />
       <ellipse cx="0" cy="72" rx="185" ry="50" fill="#F3F6FB" />
-      <rect x={-q / 2 - 8} y={-q / 2 - 28} width={q + 16} height={q + 16} rx="6" fill="#FFFFFF" />
-      <QRCodeSVG value={href} size={q} x={-q / 2} y={-q / 2 - 20} bgColor="#FFFFFF" fgColor="#383838" level="M" />
+      <QRCodeSVG value={href} size={q} x={-q / 2} y={-q / 2 - 20} bgColor="transparent" fgColor="#2F5FA8" level="M" />
       <text x="0" y={q / 2 + 14} textAnchor="middle" className="xp-qr-label">Follow along</text>
     </g>
   );
@@ -354,7 +353,7 @@ export const DESKTOP_CSS = `
 .xp-wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .xp-window__body .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4vw; text-align: left; }
 .xp-window__body .faq-grid h4 { margin-top: 1.4em; }
-.xp-qr-label { font: 700 22px var(--mono); fill: #383838; letter-spacing: 0.04em; text-transform: uppercase; }
+.xp-qr-label { font: 700 22px var(--mono); fill: #2F5FA8; letter-spacing: 0.04em; text-transform: uppercase; }
 .xp-wallpaper--gray { filter: grayscale(1) brightness(0.62); }
 .xp-duck { transform-box: fill-box; transform-origin: 50% 100%; animation: xp-bob 3.3s ease-in-out infinite; }
 @keyframes xp-bob { 50% { transform: translateY(-2.5px) rotate(-3deg); } }
