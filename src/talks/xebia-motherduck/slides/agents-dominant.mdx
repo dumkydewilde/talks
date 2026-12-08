@@ -1,0 +1,30 @@
+---
+label: "Agents are a dominant user type"
+template: window
+title: Agents & MCP · Agents vs. people
+---
+
+### Agents are a dominant user type
+# 117 agent queries for every human query.
+Agent queries (remote MCP server) for every human query (web UI), by month.
+
+<BarChart
+  vh={34}
+  rows={[
+    { label: "Dec", sub: "2025", value: 0.06, text: "0.06×" },
+    { label: "Jan", sub: "2026", value: 0.4, text: "0.4×" },
+    { label: "Feb", value: 1.3, text: "1.3×" },
+    { label: "Mar", value: 4.4, text: "4.4×" },
+    { label: "Apr", value: 3.8, text: "3.8×" },
+    { label: "May", value: 5.2, text: "5.2×" },
+    { label: "Jun", value: 6.4, text: "6.4×" },
+    { label: "Jul", value: 16, text: "16×" },
+    { label: "Aug", value: 31, text: "31×" },
+    { label: "Sep", value: 58, text: "58×" },
+    { label: "Oct", value: 86, text: "86×", highlight: true },
+    { label: "Nov", value: 117, text: "117×", highlight: true },
+  ]}
+  caption="Source: MotherDuck query data, Dec 2025 to mid-Nov 2026. Internal orgs excluded; November is month to date."
+/>
+
+{/* Speaker notes: up from under 1 a year ago. Human volume is flat; agent volume roughly doubled every month since July. */}

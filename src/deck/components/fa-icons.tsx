@@ -8,7 +8,7 @@ import {
   FaArrowUpRightFromSquare, FaEnvelope, FaDatabase, FaCode, FaBook,
   FaFilePdf, FaCheck, FaArrowRight, FaRss,
   FaBrain, FaSitemap, FaDiagramProject, FaWaveSquare, FaListCheck,
-  FaTerminal, FaPlug, FaShieldHalved, FaLaptop, FaCloud, FaTrashCan, FaUser, FaFolder, FaFolderOpen,
+  FaTerminal, FaPlug, FaShieldHalved, FaLaptop, FaCloud, FaTrashCan, FaUser, FaUsers, FaFolder, FaFolderOpen,
 } from "react-icons/fa6";
 
 export type IconComponent = React.ComponentType<{ size?: number | string; color?: string }>;
@@ -44,6 +44,7 @@ export const FA_ICONS: Record<string, IconComponent> = {
   cloud: FaCloud,
   trash: FaTrashCan,
   user: FaUser,
+  users: FaUsers,
   folder: FaFolder,
   "folder-open": FaFolderOpen,
 };

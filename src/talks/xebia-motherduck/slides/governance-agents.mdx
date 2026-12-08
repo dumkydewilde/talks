@@ -1,0 +1,20 @@
+---
+label: "Governance for agents"
+template: window
+title: Governance · Agents
+---
+
+### Governance for agents
+# Give each agent the access it needs, and nothing more.
+Every query an agent runs passes through all three controls.
+
+<Flow>
+<Step title="Agent" tag="Claude, ChatGPT, Copilot or ours" color="white">Asks a question, runs SQL.</Step>
+<Step title="Credentials" tag="Control 1" color="sky">Scoped to this agent. Revoke anytime.</Step>
+<Step title="Own Duckling" tag="Control 2" color="sun">Isolated compute. Contained blast radius.</Step>
+<Step title="Permissions" tag="Control 3" color="garden">Row- and column-level security, masking and SSO.</Step>
+<Step title="Your data" tag="Result" color="white">Only what this agent is allowed to see.</Step>
+</Flow>
+
+- **Compliance:** SOC 2 Type II, HIPAA BAA on Enterprise, AES-256 at rest, TLS 1.2+, query history for audit.
+- **Private Cloud for the strictest requirements:** for strict regulatory or residency needs, MotherDuck runs in the customer's own AWS account.

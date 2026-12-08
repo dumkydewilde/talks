@@ -18,8 +18,9 @@ startMenu:
     - { label: MotherDuck, detail: The platform, icon: hybrid, to: motherduck }
     - { label: Dives, detail: Data apps, icon: dives, to: dives }
     - { label: Agents & MCP, detail: AI on your data, icon: mcp, to: agents }
-    - { label: Governance, detail: SSO, SCIM, roles, Terraform, icon: "fa:shield", to: governance }
+    - { label: Governance, detail: Agents, regions, SSO, Terraform, icon: "fa:shield", to: governance }
     - { label: Demos, detail: Insights and malleable Dives, icon: "fa:terminal", to: demo }
+    - { label: Who we serve, detail: Customers and partner plays, icon: "fa:users", to: partners }
   links:
     - { label: motherduck.com, icon: "fa:globe", url: "https://motherduck.com" }
     - { label: MotherDuck docs, icon: "fa:book", url: "https://motherduck.com/docs/" }

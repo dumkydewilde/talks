@@ -6,6 +6,7 @@ import { TOKENS } from "./tokens";
 import { DESKTOP_CSS } from "../components/Desktop";
 import { FLOW_CSS } from "../components/Flow";
 import { VIDEO_CSS } from "../components/Video";
+import { BAR_CHART_CSS } from "../components/BarChart";
 
 export const DECK_CSS = `
 @font-face {
@@ -285,8 +286,20 @@ html, body, #root {
 .tmpl-center { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(16px, 2vw, 34px); text-align: center; }
 .tmpl-top { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 2vw, 32px); }
 
+/* ── Markdown tables (GFM) ── */
+.prose table { width: 100%; border-collapse: separate; border-spacing: 0; border: 2px solid var(--ink); box-shadow: -7px 7px 0 var(--ink); background: var(--white); flex-shrink: 0; text-align: left; }
+.prose th { background: var(--sand); font-family: var(--aeonik); font-weight: 400; font-size: clamp(11px, 0.95vw, 17px); letter-spacing: 0.06em; text-transform: uppercase; padding: clamp(6px, 0.6vw, 11px) clamp(8px, 0.9vw, 16px); border-bottom: 2px solid var(--ink); }
+.prose td { font-family: var(--inter); font-weight: 300; font-size: clamp(11px, 0.95vw, 17px); line-height: 1.35; padding: clamp(5px, 0.5vw, 9px) clamp(8px, 0.9vw, 16px); border-top: 1px solid var(--rule); }
+.prose tr:first-child td { border-top: 0; }
+.prose td:first-child { font-weight: 600; }
+.prose th:last-child, .prose td:last-child { background: color-mix(in srgb, var(--sun) 22%, white); }
+.prose .table--plain th:last-child, .prose .table--plain td:last-child { background: none; }
+
+/* Small source line under a chart or table. */
+.source-note { font-family: var(--inter); font-weight: 300; font-size: clamp(11px, 0.85vw, 15px); color: var(--muted); text-align: left; }
+
 @media (prefers-reduced-motion: reduce) {
   .slide { transition: opacity 0.3s ease; }
   .slide.active [data-anim], .slide.active .stagger > * { animation: a-fade-up 0.3s ease both; transform: none !important; }
 }
-` + DESKTOP_CSS + FLOW_CSS + VIDEO_CSS;
+` + DESKTOP_CSS + FLOW_CSS + VIDEO_CSS + BAR_CHART_CSS;
