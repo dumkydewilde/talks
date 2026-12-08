@@ -269,19 +269,29 @@ function StartMenu({ menu, home, onPick }: { menu: StartMenuConfig; home: string
 }
 
 /**
- * Desktop shortcut that jumps to a slide.
+ * Desktop shortcut that jumps to a slide, or with `url` opens a web page in a new tab.
  * <DesktopIcon to="duckdb" label="DuckDB" icon="fa:database" color="sun" />
+ * <DesktopIcon url="https://motherduck.com/try/" label="Try MotherDuck" icon="fa:globe" />
  * `icon` takes a duck icon name or `fa:<name>`; `image` takes a file in public/ instead.
+ * External shortcuts get the little XP shortcut arrow in the corner of the tile.
  */
-export function DesktopIcon({ to, label, icon, image, color = "white" }: {
-  to: string; label: string; icon?: string; image?: string; color?: string;
+export function DesktopIcon({ to, url, label, icon, image, color = "white" }: {
+  to?: string; url?: string; label: string; icon?: string; image?: string; color?: string;
 }) {
+  const external = !to && Boolean(url);
   return (
-    <a className="xp-icon" href={href(to)} title={label}>
+    <a className="xp-icon" href={to ? href(to) : url} title={label}
+      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
       <span className="xp-icon__tile" style={{ background: paletteVar(color) }}>
         {image
           ? <img src={`${import.meta.env.BASE_URL}${image}`} alt="" />
           : icon && <Icon name={icon} size={icon.startsWith("fa:") ? 34 : 56} color="var(--ink)" />}
+        {external && (
+          <svg className="xp-icon__shortcut" viewBox="0 0 12 12" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="11" height="11" fill="#fff" stroke="var(--ink)" />
+            <path d="M3 9 C3 5.5 4.5 4 7.5 4 M5.8 2.2 L7.8 4 L5.8 5.8" fill="none" stroke="#1F5FBF" strokeWidth="1.5" />
+          </svg>
+        )}
       </span>
       <span className="xp-icon__label">{label}</span>
     </a>
@@ -438,13 +448,14 @@ button.xp-menu__item { width: 100%; border: 0; background: none; font: inherit; 
   border-left: 1px solid #0B4FA8; box-shadow: inset 1px 0 1px rgba(255,255,255,0.3); }
 
 .xp-icons { position: absolute; top: 3vh; left: 1.6vw; bottom: calc(var(--xp-bar) + 2vh); z-index: 2;
-  display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, minmax(96px, 11.5vh));
-  gap: 0.4vh 1.4vw; align-content: start; }
+  display: flex; flex-direction: column; flex-wrap: wrap; gap: 1.2vh 1.4vw; align-content: flex-start; }
 .xp-icon { display: flex; flex-direction: column; align-items: center; gap: 6px; width: clamp(96px, 8.5vw, 140px);
   padding: 4px; text-decoration: none; color: #fff; border-radius: 4px; }
 .xp-icon__tile { display: grid; place-items: center; width: clamp(52px, 4.2vw, 76px); aspect-ratio: 1;
   border: 2px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 rgba(0,0,0,0.28); overflow: hidden; }
 .xp-icon__tile img { width: 100%; height: 100%; object-fit: cover; }
+.xp-icon__tile { position: relative; flex-shrink: 0; }
+.xp-icon__shortcut { position: absolute; left: 3px; bottom: 3px; width: 32%; height: 32%; }
 .xp-icon__label { font-family: var(--xp-chrome); font-size: clamp(14px, 1.15vw, 20px); text-align: center; line-height: 1.2;
   padding: 1px 4px; text-shadow: 1px 1px 2px rgba(0,0,0,0.85), 0 0 4px rgba(0,0,0,0.4); }
 .xp-icon:hover .xp-icon__label, .xp-icon:focus-visible .xp-icon__label { background: #316AC5; text-shadow: none; }
