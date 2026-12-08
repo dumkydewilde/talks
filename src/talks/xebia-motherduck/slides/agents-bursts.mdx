@@ -1,0 +1,15 @@
+---
+label: "Agents don't query like humans do"
+template: window
+title: Agents & MCP · Query patterns
+---
+
+### Agents don't query like humans do
+# Agents query in fast, iterative bursts.
+People run smaller, predictable workloads.
+
+<Image src="agents-vs-humans-queries.png" alt="Queries per minute over an hour: the agent line spikes to 200 to 500 queries a minute in repeated bursts; the human line stays under 20." chrome maxWidth="min(100%, 100vh)" align="center" />
+
+<div className="source-note">Black: a person, smaller and predictable. Orange: an agent, iterative, high-frequency, bursty.</div>
+
+{/* Speaker notes: warehouse workloads used to look like the black line, spiky around month-end but predictable, so you can size for them. An agent doesn't run one query and walk away; it fires 20. That's good news, it's doing real work, but the warehouse your client chose for a human-only world was never sized for it. */}

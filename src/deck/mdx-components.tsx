@@ -22,6 +22,7 @@ import { OptimizationTriangle } from "./components/OptimizationTriangle";
 import { DesktopIcon } from "./components/Desktop";
 import { Flow, Step } from "./components/Flow";
 import { Video } from "./components/Video";
+import { BarChart } from "./components/BarChart";
 
 function langOf(className?: string): CodeLanguage {
   const m = /language-(\w+)/.exec(className ?? "");
@@ -50,5 +51,5 @@ export const MDX_COMPONENTS = {
   Left, Right, Top, Bottom, Center, Block,
   // component vocabulary
   CodeBlock, Terminal, Chrome, ChatTerminal, ChatBubble, Image, Icon, QR, Callout, Stat, Link, Rule, Carousel,
-  LoopDiagram, AgentLoop, Mermaid, DumbbellChart, OptimizationTriangle, DesktopIcon, Flow, Step, Video,
+  LoopDiagram, AgentLoop, Mermaid, DumbbellChart, OptimizationTriangle, DesktopIcon, Flow, Step, Video, BarChart,
 };

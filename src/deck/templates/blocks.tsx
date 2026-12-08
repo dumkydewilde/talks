@@ -1,5 +1,6 @@
 // Block-grid templates. An optional <Top> header spans the full width (grid-column
-// 1 / -1); each <Block> auto-places into the grid below. four-block uses icons,
+// 1 / -1); each <Block> auto-places into the grid below. An optional <Bottom> after
+// the blocks spans the full width too, for a footer line. four-block uses icons,
 // three/two-block typically use images — but a <Block> accepts either.
 
 import * as React from "react";
@@ -8,6 +9,7 @@ import type { TemplateProps } from "./types";
 
 const HEADER_MAP: SlotMap = {
   top: { className: "block-header", gridArea: "auto", style: { gridColumn: "1 / -1" } },
+  bottom: { className: "block-footer", gridArea: "auto", style: { gridColumn: "1 / -1" } },
 };
 
 function BlockGrid({ children, n }: { children: React.ReactNode; n: 2 | 3 | 4 | 5 }) {

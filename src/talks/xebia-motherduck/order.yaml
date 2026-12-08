@@ -8,16 +8,31 @@
 - duckdb-2-faq
 - duckdb-aws
 - motherduck
-- motherduck-engineers
+- motherduck-small-data
+- motherduck-platform
+- motherduck-building-blocks
+- motherduck-why-switch
+- motherduck-clickbench
+- motherduck-concepts
 - dives
 - agents
-- agents-context
+- agents-dominant
+- agents-bursts
+- agents-love
+- agents-build
+- agents-byoa
 - governance
+- governance-agents
+- governance-regions
 - governance-terraform
 - demo
 - demo-insights
 - demo-insights-recording
 - demo-malleable
+- partners
+- partners-plays
+- partners-snowflake
+- partners-databricks
 
 # Closer, behind the Recycle Bin icon
 - shutdown

@@ -1,0 +1,18 @@
+---
+label: "Similar concepts, different names"
+template: window
+title: MotherDuck · Translation table
+---
+
+### Similar concepts, different names
+# What you know, in MotherDuck terms.
+
+| Concept | Snowflake | Databricks | BigQuery | MotherDuck |
+| --- | --- | --- | --- | --- |
+| Compute | Virtual warehouse | Cluster or SQL warehouse | Slots | A Duckling per user or service account |
+| Concurrency | Multi-cluster warehouse | Autoscaling | Slot reservations | Read scaling, up to 16 replicas |
+| Sharing | Secure data sharing | Delta Sharing | Analytics Hub | Zero-copy shares (`CREATE SHARE`) |
+| Open tables | Iceberg tables | Delta Lake + Unity Catalog | BigLake | DuckLake; reads Iceberg and Delta |
+| Loading files | Stages + `COPY INTO` | Auto Loader | Load jobs | `read_parquet`, `read_csv` on S3, GCS, Azure |
+| Transform | dbt-snowflake | dbt, notebooks | dbt, scheduled queries | dbt-duckdb, Flights |
+| Billing | Credits per warehouse runtime | DBUs | Bytes scanned or slots | Duckling size × seconds used |
